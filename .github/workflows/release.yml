@@ -28,6 +28,7 @@ jobs:
         with:
           name: windows-installer
           path: dist/*.exe
+          retention-days: 1   # only handed to create-release; the release keeps the installer (Actions storage is 500 MB free)
 
   build-mac:
     runs-on: macos-latest
@@ -45,6 +46,7 @@ jobs:
         with:
           name: mac-installer
           path: dist/*.dmg
+          retention-days: 1   # only handed to create-release; the release keeps the installer (Actions storage is 500 MB free)
 
   build-linux:
     runs-on: ubuntu-latest
@@ -62,6 +64,7 @@ jobs:
         with:
           name: linux-installer
           path: dist/*.AppImage
+          retention-days: 1   # only handed to create-release; the release keeps the installer (Actions storage is 500 MB free)
 
   create-release:
     needs: [build-windows, build-mac, build-linux]
